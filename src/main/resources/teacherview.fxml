@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="lt.viko.ais.ui.teacher.TeacherView"
+            prefWidth="1200" prefHeight="700">
+
+    <top>
+        <VBox styleClass="content-card" spacing="20">
+            <padding>
+                <Insets top="24" right="24" bottom="24" left="24"/>
+            </padding>
+
+            <!-- Header -->
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <Label fx:id="welcomeLabel" text="Welcome, Teacher" styleClass="page-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Logout"
+                        onAction="#onLogout"
+                        styleClass="btn, btn-danger"/>
+            </HBox>
+
+            <!-- Add Grade Form -->
+            <VBox spacing="12" styleClass="content-card">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+
+                <Label text="Add New Grade" styleClass="text-bold" style="-fx-font-size: 16px;"/>
+
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Subject" styleClass="form-label"/>
+                        <ComboBox fx:id="subjectCombo"
+                                  onAction="#onSubjectChanged"
+                                  promptText="Select subject..."
+                                  maxWidth="Infinity"
+                                  styleClass="combo-box"/>
+                    </VBox>
+
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Student" styleClass="form-label"/>
+                        <ComboBox fx:id="studentCombo"
+                                  promptText="Select student..."
+                                  maxWidth="Infinity"
+                                  styleClass="combo-box"/>
+                    </VBox>
+
+                    <VBox spacing="6">
+                        <Label text="Grade (1-10)" styleClass="form-label"/>
+                        <TextField fx:id="gradeField"
+                                   promptText="Grade"
+                                   prefWidth="100"
+                                   styleClass="form-field"/>
+                    </VBox>
+
+                    <VBox spacing="6" alignment="BOTTOM_LEFT">
+                        <Label text=" "/>
+                        <Button text="Add Grade"
+                                onAction="#onAddGrade"
+                                styleClass="btn, btn-success"/>
+                    </VBox>
+                </HBox>
+
+                <!-- НОВОЕ: Поле для комментария -->
+                <VBox spacing="6">
+                    <Label text="Comment (optional)" styleClass="form-label"/>
+                    <TextArea fx:id="commentField"
+                              promptText="Enter optional comment about this grade..."
+                              prefRowCount="2"
+                              wrapText="true"
+                              styleClass="form-field"/>
+                </VBox>
+
+                <Label fx:id="errorLabel"
+                       wrapText="true"
+                       style="-fx-font-size: 13px;"/>
+            </VBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="16">
+            <padding>
+                <Insets top="24" right="24" bottom="24" left="24"/>
+            </padding>
+
+            <!-- Filters -->
+            <VBox spacing="12" styleClass="content-card">
+                <padding>
+                    <Insets top="16" right="16" bottom="16" left="16"/>
+                </padding>
+
+                <Label text="Filter and Search" styleClass="text-bold" style="-fx-font-size: 16px;"/>
+
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <TextField fx:id="searchField"
+                               promptText="Search by student, subject, or comment..."
+                               styleClass="search-field"
+                               prefWidth="350"/>
+
+                    <ComboBox fx:id="filterSubject"
+                              promptText="All subjects"
+                              styleClass="filter-combo"
+                              prefWidth="200"/>
+
+                    <Button text="Clear Filters"
+                            onAction="#onClearFilters"
+                            styleClass="btn, btn-outline"/>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <Label fx:id="totalLabel"
+                           text="Total: 0 grades"
+                           styleClass="text-secondary"/>
+                </HBox>
+            </VBox>
+
+            <!-- Grades Table -->
+            <VBox spacing="12" VBox.vgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <Label text="Grades History" styleClass="text-bold" style="-fx-font-size: 16px;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Edit Selected"
+                            onAction="#onEdit"
+                            styleClass="btn, btn-secondary"/>
+                    <Button text="Delete Selected"
+                            onAction="#onDelete"
+                            styleClass="btn, btn-danger"/>
+                </HBox>
+
+                <TableView fx:id="gradesTable" VBox.vgrow="ALWAYS" styleClass="content-card">
+                    <columns>
+                        <TableColumn fx:id="studentColumn" text="Student" prefWidth="180"/>
+                        <TableColumn fx:id="subjectColumn" text="Subject" prefWidth="150"/>
+                        <TableColumn fx:id="gradeColumn" text="Grade" prefWidth="80"/>
+                        <TableColumn fx:id="dateColumn" text="Date" prefWidth="120"/>
+                        <!-- НОВАЯ КОЛОНКА: Комментарии -->
+                        <TableColumn fx:id="commentColumn" text="Comment" prefWidth="300"/>
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                    </columnResizePolicy>
+                </TableView>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

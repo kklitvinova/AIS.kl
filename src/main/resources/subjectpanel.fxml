@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="lt.viko.ais.ui.admin.SubjectPanel"
+      spacing="20">
+
+    <!-- Header -->
+    <VBox spacing="8">
+        <Label text="Subject Management" styleClass="page-title"/>
+        <Label text="Manage academic subjects and view assigned teachers" styleClass="page-subtitle"/>
+    </VBox>
+
+    <!-- Toolbar -->
+    <HBox spacing="12" alignment="CENTER_LEFT" styleClass="toolbar">
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="🔄 Refresh"
+                onAction="#onRefresh"
+                styleClass="btn, btn-outline"/>
+
+        <Button text="➕ Add Subject"
+                onAction="#onAdd"
+                styleClass="btn, btn-primary"/>
+
+        <Button text="✏️ Edit"
+                onAction="#onEdit"
+                styleClass="btn, btn-secondary"/>
+
+        <Button text="🗑️ Delete"
+                onAction="#onDelete"
+                styleClass="btn, btn-danger"/>
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="table" VBox.vgrow="ALWAYS" styleClass="content-card">
+        <columns>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="80"/>
+            <TableColumn fx:id="nameColumn" text="Subject Name" prefWidth="250"/>
+            <TableColumn fx:id="teacherColumn" text="Assigned Teacher" prefWidth="250"/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+</VBox>

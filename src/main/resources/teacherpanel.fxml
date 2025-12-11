@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="lt.viko.ais.ui.admin.TeacherPanel"
+      spacing="20">
+
+    <!-- Header -->
+    <VBox spacing="8">
+        <Label text="Teacher Management" styleClass="page-title"/>
+        <Label text="Manage teachers and their accounts" styleClass="page-subtitle"/>
+    </VBox>
+
+    <!-- Toolbar -->
+    <HBox spacing="12" alignment="CENTER_LEFT" styleClass="toolbar">
+        <TextField fx:id="searchField"
+                   promptText="🔍 Search teachers..."
+                   styleClass="search-field"
+                   prefWidth="300"/>
+
+        <Button text="Clear Filters"
+                onAction="#onClearFilters"
+                styleClass="btn, btn-outline"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Label fx:id="totalLabel"
+               text="Total: 0 teachers"
+               styleClass="text-secondary"/>
+
+        <Button text="➕ Add Teacher"
+                onAction="#onAdd"
+                styleClass="btn, btn-success"/>
+
+        <Button text="✏️ Edit"
+                onAction="#onEdit"
+                styleClass="btn, btn-secondary"/>
+
+        <Button text="🗑️ Delete"
+                onAction="#onDelete"
+                styleClass="btn, btn-danger"/>
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="table" VBox.vgrow="ALWAYS" styleClass="content-card">
+        <columns>
+            <TableColumn fx:id="idColumn" text="Teacher ID" prefWidth="100"/>
+            <TableColumn fx:id="firstNameColumn" text="First Name" prefWidth="150"/>
+            <TableColumn fx:id="lastNameColumn" text="Last Name" prefWidth="150"/>
+            <TableColumn fx:id="usernameColumn" text="Username" prefWidth="150"/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+</VBox>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="lt.viko.ais.ui.admin.AssignGroupPanel"
+      spacing="20"
+      alignment="TOP_CENTER">
+
+    <padding>
+        <Insets top="40" right="40" bottom="40" left="40"/>
+    </padding>
+
+    <!-- Header -->
+    <VBox spacing="8" alignment="CENTER">
+        <Label text="Assign Group to Subject" styleClass="page-title"/>
+        <Label text="Connect student groups with subjects they will study" styleClass="page-subtitle"/>
+    </VBox>
+
+    <!-- Assignment Form -->
+    <VBox spacing="20" maxWidth="500" styleClass="content-card">
+        <padding>
+            <Insets top="30" right="30" bottom="30" left="30"/>
+        </padding>
+
+        <VBox spacing="8">
+            <Label text="Select Group" styleClass="form-label"/>
+            <ComboBox fx:id="groupCombo"
+                      promptText="Choose a group..."
+                      maxWidth="Infinity"
+                      styleClass="combo-box"/>
+        </VBox>
+
+        <VBox spacing="8">
+            <Label text="Select Subject" styleClass="form-label"/>
+            <ComboBox fx:id="subjectCombo"
+                      promptText="Choose a subject..."
+                      maxWidth="Infinity"
+                      styleClass="combo-box"/>
+        </VBox>
+
+        <Button text="🔗 Assign"
+                onAction="#onAssign"
+                styleClass="btn, btn-success"
+                maxWidth="Infinity">
+            <VBox.margin>
+                <Insets top="10"/>
+            </VBox.margin>
+        </Button>
+
+        <Label fx:id="statusLabel"
+               wrapText="true"
+               textAlignment="CENTER"
+               styleClass="text-center"/>
+    </VBox>
+</VBox>

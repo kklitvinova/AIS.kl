@@ -1,0 +1,38 @@
+.root-pane {
+    -fx-background-color: #f2f4f7;
+}
+
+.sidebar {
+    -fx-background-color: #2f3b52;
+    -fx-padding: 20;
+}
+
+.menu-title {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.menu-btn {
+    -fx-background-color: #44506a;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-background-radius: 8;
+    -fx-padding: 8 12;
+    -fx-cursor: hand;
+}
+
+.menu-btn:hover {
+    -fx-background-color: #59657e;
+}
+
+.logout-btn {
+    -fx-background-color: #d9534f;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+}
+
+.logout-btn:hover {
+    -fx-background-color: #c9302c;
+}

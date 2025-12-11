@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.image.ImageView?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="lt.viko.ais.ui.LoginView"
+           styleClass="login-root"
+           prefWidth="500" prefHeight="650">
+
+    <VBox alignment="CENTER" spacing="0">
+        <!-- Login Card -->
+        <VBox alignment="CENTER" spacing="24" styleClass="login-card" maxWidth="420">
+            <padding>
+                <Insets top="50" right="50" bottom="50" left="50"/>
+            </padding>
+
+            <!-- Logo/Icon Area -->
+            <VBox alignment="CENTER" spacing="12">
+                <StackPane styleClass="login-logo">
+                    <Label text="🎓" style="-fx-font-size: 48px;"/>
+                </StackPane>
+                <Text text="Academic Information System" styleClass="login-title"/>
+                <Label text="Sign in to your account" styleClass="login-subtitle"/>
+            </VBox>
+
+            <!-- Login Form -->
+            <VBox spacing="18" style="-fx-min-width: 320px;">
+
+                <!-- Username Field -->
+                <VBox spacing="8">
+                    <Label text="USERNAME" style="-fx-font-size: 11px; -fx-font-weight: 600; -fx-text-fill: #6b7280;"/>
+                    <HBox styleClass="input-container" spacing="10">
+                        <Label text="👤" style="-fx-font-size: 16px;"/>
+                        <TextField fx:id="usernameField"
+                                   promptText="Enter your username"
+                                   styleClass="login-field"
+                                   HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Password Field -->
+                <VBox spacing="8">
+                    <Label text="PASSWORD" style="-fx-font-size: 11px; -fx-font-weight: 600; -fx-text-fill: #6b7280;"/>
+                    <HBox styleClass="input-container" spacing="10">
+                        <Label text="🔒" style="-fx-font-size: 16px;"/>
+                        <PasswordField fx:id="passwordField"
+                                       promptText="Enter your password"
+                                       styleClass="login-field"
+                                       HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Error Message Area -->
+                <VBox fx:id="errorBox" spacing="8" visible="false" managed="false"
+                      style="-fx-background-color: #fee2e2; -fx-background-radius: 10; -fx-padding: 12;">
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="⚠️" style="-fx-font-size: 16px;"/>
+                        <Label fx:id="errorLabel"
+                               styleClass="error-text"
+                               wrapText="true"
+                               style="-fx-text-fill: #dc2626;"
+                               HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Login Button -->
+                <Button text="Sign In"
+                        onAction="#onLoginClicked"
+                        styleClass="login-button"
+                        defaultButton="true"
+                        maxWidth="Infinity"
+                        prefHeight="45">
+                    <VBox.margin>
+                        <Insets top="8"/>
+                    </VBox.margin>
+                </Button>
+
+                <!-- Demo Credentials -->
+                <VBox spacing="8" alignment="CENTER" style="-fx-background-color: #f3f4f6; -fx-background-radius: 10; -fx-padding: 16;">
+                    <VBox.margin>
+                        <Insets top="12"/>
+                    </VBox.margin>
+
+                    <Label text="🔑 Demo Credentials"
+                           style="-fx-font-weight: 600; -fx-font-size: 13px; -fx-text-fill: #374151;"/>
+
+                    <Separator prefWidth="280"/>
+
+                    <HBox spacing="30" alignment="CENTER">
+                        <VBox spacing="6" alignment="CENTER">
+                            <Label text="👤 Admin" style="-fx-font-weight: 600; -fx-text-fill: #6366f1;"/>
+                            <Label text="admin / admin" styleClass="info-text" style="-fx-font-family: 'Courier New';"/>
+                        </VBox>
+
+                        <Separator orientation="VERTICAL" prefHeight="40"/>
+
+                        <VBox spacing="6" alignment="CENTER">
+                            <Label text="👨‍🏫 Teacher" style="-fx-font-weight: 600; -fx-text-fill: #10b981;"/>
+                            <Label text="john / teacher" styleClass="info-text" style="-fx-font-family: 'Courier New';"/>
+                        </VBox>
+                    </HBox>
+
+                    <HBox spacing="30" alignment="CENTER">
+                        <VBox spacing="6" alignment="CENTER">
+                            <Label text="👨‍🎓 Student" style="-fx-font-weight: 600; -fx-text-fill: #f59e0b;"/>
+                            <Label text="anna / student" styleClass="info-text" style="-fx-font-family: 'Courier New';"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+            </VBox>
+
+            <!-- Footer -->
+            <VBox alignment="CENTER" spacing="4">
+                <VBox.margin>
+                    <Insets top="8"/>
+                </VBox.margin>
+                <Label text="Academic Information System v1.0"
+                       style="-fx-text-fill: #9ca3af; -fx-font-size: 11px;"/>
+                <Label text="© 2024 All rights reserved"
+                       style="-fx-text-fill: #9ca3af; -fx-font-size: 10px;"/>
+            </VBox>
+        </VBox>
+    </VBox>
+</StackPane>
